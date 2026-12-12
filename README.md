@@ -2,13 +2,13 @@
 
 https://chrischan0737-sketch.github.io/wuchang-rail/
 
-建议使用电脑浏览器。WASD 移动，拖动环顾。车次为离线快照，站房、列车运行与线路为模拟，不用于出行导航。
+建议使用电脑浏览器。WASD 移动，拖动环顾。车次定时更新，站房、列车运行与线路为模拟，不用于出行导航。
 
 地图数据 geo.json © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)，依据 ODbL 1.0 提供。Three.js 许可见 THREE-LICENSE.txt。
 
 按 M 打开站图，Esc 收起。触屏使用左侧摇杆移动。在漫游、站台、乘车间切换时保留漫游位置和朝向。乘车时列车自动运行，空格暂停或继续。
 
-车次快照来自 [12036 武昌站候车屏](https://www.12036.com/stationname-wuchang)，采集时间见站图面板。线上版不连接本机服务。
+车次来自 [12036 武昌站候车屏](https://www.12036.com/stationname-wuchang)，采集时间见站图面板。GitHub Actions 计划每 10 分钟采集，页面每分钟检查，调度和源站均可能延迟。抓取超过 30 分钟或跨日标为过期。断网时保留缓存。
 
 步行时按空格跳跃，触屏点右侧「跳跃」。落地后可再次起跳。
 
