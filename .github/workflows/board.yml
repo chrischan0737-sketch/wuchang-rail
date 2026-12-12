@@ -2,7 +2,7 @@ name: Update Wuchang board
 on:
   workflow_dispatch:
   schedule:
-    - cron: '4,14,24,34,44,54 * * * *'
+    - cron: '4-59/10 * * * *'
 permissions:
   contents: write
 concurrency: wuchang-board
