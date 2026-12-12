@@ -6,7 +6,7 @@ https://chrischan0737-sketch.github.io/wuchang-rail/
 
 地图数据 geo.json © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)，依据 ODbL 1.0 提供。Three.js 许可见 THREE-LICENSE.txt。
 
-按 M 打开站图，Esc 收起。触屏使用左侧摇杆移动。驾驶时按 E 开关门，按住 W 牵引、S 制动，空格暂停。切换到跟车视角可以继续手动控制，选择乘车会转到自动驾驶。
+按 M 打开站图，Esc 收起。触屏使用左侧摇杆移动。在漫游、站台、乘车间切换时保留漫游位置和朝向。乘车时列车自动运行，空格暂停或继续。
 
 车次快照来自 [12036 武昌站候车屏](https://www.12036.com/stationname-wuchang)，采集时间见站图面板。线上版不连接本机服务。
 
