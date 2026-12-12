@@ -11,3 +11,9 @@ https://chrischan0737-sketch.github.io/wuchang-rail/
 车次快照来自 [12036 武昌站候车屏](https://www.12036.com/stationname-wuchang)，采集时间见站图面板。线上版不连接本机服务。
 
 步行时按空格跳跃，触屏点右侧「跳跃」。落地后可再次起跳。
+
+## 模型、材质与光照
+
+西广场、候车区域和列车使用 Blender 建模的局部构件及程序化建筑。主候车区使用 Cycles 烘焙的地面照明。点击「操作」可以切换「增强光影」，启用主候车厅地面反射、接触阴影、高光光晕和曝光调节。宽度不超过 740 像素时默认关闭。模型为模拟场景，设备细节与建筑布局并非现场测绘结果。
+
+石材及环境光来自 Poly Haven 的 [Granite Tile 03](https://polyhaven.com/a/granite_tile_03)、[Granite Tile 04](https://polyhaven.com/a/granite_tile_04)、[Marble 01](https://polyhaven.com/a/marble_01)、[Kloofendal 48d Partly Cloudy (Pure Sky)](https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky)，按 [CC0](https://polyhaven.com/license) 使用。
