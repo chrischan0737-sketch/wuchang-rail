@@ -1,0 +1,28 @@
+name: Update Wuchang board
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '4,14,24,34,44,54 * * * *'
+permissions:
+  contents: write
+concurrency: wuchang-board
+jobs:
+  board:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check station and date before publishing to the data branch
+        run: |
+          set -eu
+          python3 .github/board.py > "$RUNNER_TEMP/board.json"
+          if git ls-remote --exit-code --heads origin refs/heads/board; then
+            git fetch --depth=1 origin refs/heads/board
+            git switch --detach FETCH_HEAD
+          else
+            git switch --orphan board
+          fi
+          cp "$RUNNER_TEMP/board.json" board.json
+          git add board.json
+          git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Refresh WCN departures"
+          git push origin HEAD:refs/heads/board
