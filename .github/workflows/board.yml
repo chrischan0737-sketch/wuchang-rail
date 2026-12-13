@@ -12,6 +12,8 @@ jobs:
     timeout-minutes: 3
     steps:
       - uses: actions/checkout@v4
+      - name: Test validation and retry handling
+        run: python3 .github/test_board.py
       - name: Check station and date before publishing to the data branch
         run: |
           set -eu
@@ -21,6 +23,18 @@ jobs:
             git switch --detach FETCH_HEAD
           else
             git switch --orphan board
+          fi
+          if [ -f board.json ]; then
+            python3 - "$RUNNER_TEMP/board.json" <<'PYTHON'
+          import datetime, json, sys
+          with open(sys.argv[1]) as f:
+              new = json.load(f)
+          with open("board.json") as f:
+              old = json.load(f)
+          today = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8))).date()
+          if new["date"] != today.isoformat() or new["at"] <= old["at"]:
+              sys.exit("Refusing an older or cross-day board")
+          PYTHON
           fi
           cp "$RUNNER_TEMP/board.json" board.json
           git add board.json
