@@ -10,6 +10,16 @@ PAGE = """更新日期：2026-12-13 · 共 <b>1</b> 趟列车 · 电报码&nbsp;
 
 
 class BoardTest(unittest.TestCase):
+    def test_exact_name(self):
+        row = ['Z12','武昌','北京','2026-12-13 06:25:00','检检票口 2','正点']
+        payload = board.json.dumps(dict(station='武昌', data=[row]), ensure_ascii=False)
+        self.assertEqual(board.parse_api(payload,NOW)['rows'][0][3:5], ['06:25','检票口 2'])
+        for bad in [payload.replace('武昌','五常'),payload.replace('12-13','12-12'), '{}']:
+            with self.assertRaises(ValueError):
+                board.parse_api(bad,NOW)
+        with self.assertRaises(ValueError):
+            board.parse(PAGE.replace('WCN','WCB'),NOW)
+
     def test_reject_bad_pages(self):
         for old, new in [('WCN','WHN'), ('WCN','WCNA'), ('12-13','12-12'),
                          ('06:25','24:60'), ('>1<','>2<'), ('更新日期','')]:
