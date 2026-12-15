@@ -44,6 +44,10 @@ def parse_api(page, now):
         if not -2 <= (departure-local).total_seconds()/3600 <= 12:
             raise ValueError(f'departure outside rolling window: {departure}')
         cells[3] = departure.strftime('%H:%M')
+        if cells[4] is None:
+            cells[4] = '--'
+        if cells[5] is None or cells[5] == '':
+            cells[5] = '待确认'
         validate(cells, index)
     if local.date() not in dates and local.hour < 22:
         raise ValueError('no departures for current date')

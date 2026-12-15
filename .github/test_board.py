@@ -14,6 +14,7 @@ class BoardTest(unittest.TestCase):
         row = ['Z12','武昌','北京','2026-12-13 06:25:00','检检票口 2','正点']
         payload = board.json.dumps(dict(station='武昌', data=[row]), ensure_ascii=False)
         self.assertEqual(board.parse_api(payload,NOW)['rows'][0][3:5], ['06:25','检票口 2'])
+        self.assertEqual(board.parse_api(payload.replace('"正点"', 'null'),NOW)['rows'][0][5], '待确认')
         for bad in [payload.replace('武昌','五常'),payload.replace('12-13','12-12'), '{}']:
             with self.assertRaises(ValueError):
                 board.parse_api(bad,NOW)
