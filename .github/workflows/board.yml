@@ -9,7 +9,7 @@ concurrency: wuchang-board
 jobs:
   board:
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
       - name: Test validation and retry handling
@@ -18,25 +18,4 @@ jobs:
         run: |
           set -eu
           python3 .github/board.py > "$RUNNER_TEMP/board.json"
-          if git ls-remote --exit-code --heads origin refs/heads/board; then
-            git fetch --depth=1 origin refs/heads/board
-            git switch --detach FETCH_HEAD
-          else
-            git switch --orphan board
-          fi
-          if [ -f board.json ]; then
-            python3 - "$RUNNER_TEMP/board.json" <<'PYTHON'
-          import datetime, json, sys
-          with open(sys.argv[1]) as f:
-              new = json.load(f)
-          with open("board.json") as f:
-              old = json.load(f)
-          today = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8))).date()
-          if new["date"] != today.isoformat() or new["at"] <= old["at"]:
-              sys.exit("Refusing an older or cross-day board")
-          PYTHON
-          fi
-          cp "$RUNNER_TEMP/board.json" board.json
-          git add board.json
-          git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Refresh WCN departures"
-          git push origin HEAD:refs/heads/board
+          python3 .github/publish_board.py "$RUNNER_TEMP/board.json"

@@ -40,5 +40,45 @@ class BoardTest(unittest.TestCase):
             board.fetch((0,0))
 
 
+
+class PublishTest(unittest.TestCase):
+    def simulate(self, fetches, pushes, timestamps, date=None):
+        import publish_board as pub
+        from unittest.mock import Mock
+        self.commands = []
+        fetches, pushes = iter(fetches), iter(pushes)
+
+        def git(args, **kwargs):
+            self.commands.append('commit' if 'commit' in args else args[1])
+            code = next(fetches) if args[1] == 'fetch' else next(pushes) if args[1] == 'push' else 0
+            return Mock(returncode=code)
+
+        snapshot, target = Mock(), Mock()
+        snapshot.read_bytes.return_value = board.json.dumps(dict(
+            at=20, date=date or dt.datetime.now(pub.TZ).date().isoformat())).encode()
+        target.read_bytes.side_effect = [board.json.dumps(dict(at=t)) for t in timestamps]
+        with patch.object(pub, 'Path', return_value=target), patch.object(pub.subprocess, 'run', git):
+            pub.publish(snapshot, (0, 0, 0))
+
+    def test_network_failure_does_not_create_branch(self):
+        self.simulate([128, 0], [0], [10])
+        self.assertEqual(self.commands, ['fetch', 'fetch', 'switch', 'add', 'commit', 'push'])
+        with self.assertRaises(RuntimeError):
+            self.simulate([128]*3, [], [])
+        self.assertEqual(self.commands, ['fetch']*3)
+
+    def test_push_rechecks_remote(self):
+        for timestamp in (20, 21):
+            self.simulate([0, 0], [1], [10, timestamp])
+            self.assertEqual(self.commands.count('push'), 1)
+        self.simulate([0, 0], [1, 0], [10, 15])
+        self.assertEqual(self.commands.count('push'), 2)
+
+    def test_midnight(self):
+        with self.assertRaises(ValueError):
+            self.simulate([0], [], [10], '2000-01-01')
+        self.assertNotIn('push', self.commands)
+
+
 if __name__ == '__main__':
     unittest.main(buffer=True)
