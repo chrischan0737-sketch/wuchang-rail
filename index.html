@@ -394,6 +394,106 @@ body.keyboard.tight #places .search{margin:3px auto 3px 0;width:calc(100% - 48px
 body.keyboard.tight #places #ops .search{align-self:stretch}
 @media(max-height:480px){#places[data-page=trains] .panelFoot{display:none}#jump button{min-height:45px}}
 @media(max-width:640px) and (max-height:450px) and (orientation:portrait){.panelHead{padding:4px 10px}.sectionTop{min-height:51px}#categories{padding-bottom:2px}.panelFoot{padding:5px 0}}
+/* Station HUD */
+:root{--deck:rgb(5 26 45 / .79);--mint:#86ffdd;--navy:#081e30;--panel:#102d43;--outer:0 5px 18px #02142726,inset 0 0 0 1px #dcf6ff30}
+#veil{background:linear-gradient(#02172bbd,transparent 19%),linear-gradient(0deg,#03192dcc,transparent 25%),radial-gradient(ellipse 50% 44% at bottom left,#001326cc,transparent)}
+.identity svg{width:46px;height:44px;filter:drop-shadow(0 2px 4px #02142b4d)}
+.identity h1{letter-spacing:.16em;font-weight:740}
+.identity small{letter-spacing:.24em;font:650 10px/1.6 system-ui;letter-spacing:.24em}
+#clock{font:550 16px/1.25 Menlo,monospace;letter-spacing:.02em}
+#clock:before{content:'北京时间';display:block;color:#e1f8ff;font:550 11px/1.55 system-ui;letter-spacing:.13em}
+.bar{backdrop-filter:blur(16px) saturate(135%);-webkit-backdrop-filter:blur(16px) saturate(135%);border-radius:28px;padding:4px}
+.bar button{border-radius:22px;transition:color .17s,background .17s,transform .17s}
+.bar button:active{transform:scale(.94)}
+.bar svg{stroke-width:1.75}
+#tools kbd,#walkTools kbd{border-radius:4px;background:transparent;box-shadow:inset 0 0 0 1px #d5f8ff55;font-size:11px;color:#def4ff}
+#utility{gap:0}
+#tools button+button,#utility button+button,#walkTools button+button{position:relative}
+:is(#tools,#utility,#walkTools) button+button:before{content:'';position:absolute;left:-1px;width:1px;height:14px;background:#e2f6ff35}
+#land:before{display:none}
+#modes button.on,.bar button.go{background:var(--mint);color:#052d36}
+#modes button{min-width:96px}
+#info{padding-left:26px;bottom:calc(var(--bottom) + 79px);text-shadow:0 2px 9px #001124bb,0 1px 3px #00152cb3}
+#info:before{content:'';position:absolute;left:5px;top:16px;bottom:1px;width:3px;background:linear-gradient(var(--mint) 56%,transparent)}
+#tag:before{content:'';position:absolute;left:0;top:4px;width:7px;height:7px;background:#073044;border:3px solid var(--mint);border-radius:50%;box-shadow:0 2px 7px #03152566}
+#tag{letter-spacing:.12em;font-size:13px}
+.location{margin:6px 0;align-items:center}
+#code{font-weight:740;font-size:clamp(32px,3.1vw,52px);letter-spacing:.045em}
+#detail{color:#f2f8ff;letter-spacing:.025em}
+#bearing{position:fixed;top:calc(var(--top) + 1px);left:50%;transform:translateX(-50%);pointer-events:none;width:232px;height:50px;filter:drop-shadow(0 1px 3px #00192fbb)}
+body:not(.walking) #bearing{display:none}
+#bearing canvas{width:100%;height:100%;mask-image:linear-gradient(90deg,transparent,#000 21% 79%,transparent)}
+#bearing:after{content:'';position:absolute;left:calc(50% - 5px);bottom:3px;border:5px solid transparent;border-bottom:8px solid var(--mint)}
+@media(max-width:1250px){#bearing{display:none}}
+dialog{background:#092136;border:1px solid #d3f1ff36;border-radius:21px}
+dialog::backdrop{backdrop-filter:blur(5px);background:#00132774}
+.panelHead{background:#061a2b}
+#pages button{border-radius:0;position:relative}
+#pages button[aria-pressed=true]{background:transparent}
+#pages button[aria-pressed=true]:after{content:'';position:absolute;bottom:-1px;left:14%;right:14%;height:3px;background:var(--mint);border-radius:2px}
+#jump button{position:relative;padding-left:24px}
+#jump button:before{content:'';position:absolute;left:5px;top:0;bottom:-1px;width:2px;background:#54849a75}
+#jump button:after{content:'';position:absolute;left:1px;width:6px;height:6px;border-radius:50%;background:#0c293c;border:2px solid #9fc6d6}
+#jump [aria-current=location]:after{background:var(--mint);border-color:var(--mint)}
+#jump button svg{display:none}
+#jump button small{color:#b5d4e5}
+#maps h2{font-size:16px}
+#levels{display:flex;gap:1px;background:#041729;border-radius:10px;padding:3px;margin-left:auto}
+#levels button{font-size:13px;min-height:38px;padding:0 10px;border-radius:8px;color:#c0ddea}
+#levels [aria-pressed=true]{color:#05252d;background:var(--mint)}
+#map{background-color:#0a2437}
+#mapLegend em{display:none;font-style:normal}
+#maps.indoor #mapLegend span:not(:first-child){display:none}
+#maps.indoor #mapLegend em{display:block;color:var(--mint)}
+@media(max-width:1060px){#maps h2{display:none}#levels{margin:0 auto 0 0}}
+@media(hover:hover){.bar button:not(.on):not(.go):hover,#jump button:hover{background-color:#e3f7ff20;color:#fff}#jump button:hover:after{border-color:var(--mint)}}
+.touch:is(.walking,.riding) #stick{background:#05243d61;box-shadow:inset 0 0 0 5px #ffffff12,0 4px 16px #0516232b;border-color:#edffffa3;backdrop-filter:blur(6px)}
+#stick i{background:#ddfff6;box-shadow:0 4px 12px #00182f66,inset 0 0 0 3px #ffffff91}
+#stick .arrows{stroke-width:2.4;color:white}
+.touch #leap{border:1px solid #d4f4ff91;background:#03223ca6;box-shadow:inset 0 0 0 4px #ffffff16;backdrop-filter:blur(8px)}
+.touch #leap svg{color:var(--mint)}
+.touch #info{padding-left:21px}
+.touch #tag:before{top:2px}
+.touch #info:before{top:14px}
+@media(max-width:790px),(max-height:580px){
+ .identity svg{width:32px;height:32px}.identity small{font-size:8px;letter-spacing:.14em}
+ #code{font-size:23px}.location{margin:3px 0}
+ #tag{font-size:12px}#info{bottom:calc(var(--bottom) + 62px)}
+ .bar{padding:3px}.bar button{min-height:44px}#modes button{min-width:65px}
+ #jump button{padding-left:17px;gap:3px}
+ #levels button{min-height:42px;min-width:45px;padding:0 8px}
+}
+@media(max-width:640px){
+ #modes button{min-width:55px;border-radius:24px}
+ .identity svg{width:27px}#tools button{padding:0 6px}
+ .touch.walking #veil{background:linear-gradient(#021527d1,rgba(1,19,37,.51) 150px,transparent 32%,transparent 72%,#01182c91)}
+}
+@media(max-width:390px){#tools svg{display:none}#tools button{min-width:45px}#jump button small{font-size:11px}}
+@media(max-height:480px){#code{font-size:20px}#levels button{min-height:34px}.touch.walking #veil{background:linear-gradient(#001930be,transparent 49%,transparent 68%,#01192e88)}}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes stationArrival{from{opacity:.45;transform:translateX(-9px);filter:blur(2px)}to{opacity:1;transform:none;filter:none}}
+ #info.arrive .location{animation:stationArrival .32s cubic-bezier(.16,1,.3,1)}
+}
+/* Let the scene colour the original toolbar. Keep the button faces flat. */
+@supports (backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px)){
+ @media (prefers-reduced-transparency:no-preference) and (prefers-contrast:no-preference){
+  .hud .bar,#zoom{
+   background:linear-gradient(115deg,#e2f6ff0d,transparent 38%,transparent 75%,#a5e6ff08),rgb(5 26 45 / .59);
+   -webkit-backdrop-filter:blur(12px) saturate(155%) brightness(.86);
+   backdrop-filter:blur(12px) saturate(155%) brightness(.86);
+   box-shadow:0 5px 18px #02142726,inset 0 0 0 1px #dcf6ff26,inset 0 1px 0 #ffffff35,inset 0 -1px 0 #bfe9ff12
+  }
+ }
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+ .hud .bar button:not(.on):not(.go),#zoom button{position:relative}
+ .hud .bar button:not(.on):not(.go):after,#zoom button:after{
+  content:'';position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:radial-gradient(ellipse 48px 33px at var(--glint,50%) 0%,#eafaff32,transparent);
+  opacity:0;transition:opacity .18s
+ }
+ .hud .bar button:not(.on):not(.go):hover:after,#zoom button:hover:after{opacity:1}
+}
 </style></head>
 <body class="walking loading">
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -432,7 +532,7 @@ body.keyboard.tight #places #ops .search{align-self:stretch}
 <div id="boot" role="status"><svg><use href="#i-train"/></svg><strong>武昌站</strong><p id="bootText">正在准备站房和列车…</p><button id="retry" hidden onclick="location.reload()">重新加载</button></div>
 <div id="veil"></div>
 <header class="hud">
- <div class="identity"><svg aria-hidden="true"><use href="#i-train"/></svg><div><h1>武昌站</h1><small>WUCHANG</small></div></div>
+ <div class="identity"><svg aria-hidden="true" viewBox="0 0 48 44" fill="none" stroke="currentColor" style="stroke-width:4;stroke-linecap:round;stroke-linejoin:round"><path d="M4 7l10 29 10-23 10 23L44 7M11 7l4 11m22-11-4 11M21 36h6M23 30h2"/></svg><div><h1>武昌站</h1><small>WUCHANG</small></div></div>
  <time id="clock" title="北京时间"></time>
  <nav id="tools" class="bar" aria-label="站内查询">
   <button id="place" aria-keyshortcuts="G" aria-haspopup="dialog" title="全站导览 (G)"><svg><use href="#i-pin"/></svg>导览<kbd>G</kbd></button>
@@ -444,7 +544,7 @@ body.keyboard.tight #places #ops .search{align-self:stretch}
   <button id="full" aria-label="全屏" title="全屏"><svg><use href="#i-full"/></svg></button>
   <button id="guide" aria-keyshortcuts="Shift+/" title="操作与设置 (?)" aria-label="操作与设置" aria-haspopup="dialog"><svg><use href="#i-controls"/></svg><span>设置</span></button>
  </div>
-</header>
+<div id="bearing" aria-hidden="true"><canvas width="464" height="100" id="dial"></canvas></div></header>
 <div id="notice" role="status" hidden></div>
 <div id="info" class="hud">
  <div id="tag"></div>
@@ -520,12 +620,12 @@ body.keyboard.tight #places #ops .search{align-self:stretch}
  </section>
  <aside hidden>
   <section id="maps">
-   <div class="sectionTop"><h2>站场地图</h2><button id="expand" title="展开地图" aria-label="展开地图"><svg><use href="#i-full"/></svg></button></div>
+   <div class="sectionTop"><h2>站场地图</h2><nav id="levels" aria-label="地图楼层"><button value="" aria-pressed="true">全站</button><button value="出站层" aria-pressed="false">出站层</button><button value="1F" aria-pressed="false">一层</button><button value="2F" aria-pressed="false">二层</button></nav><button id="expand" title="展开地图" aria-label="展开地图"><svg><use href="#i-full"/></svg></button></div>
    <div id="mapbox"><canvas id="map" tabindex="0" aria-label="站场地图，拖动平移，点按定位，方向键平移，加减键缩放"></canvas>
     <div id="zoom" class="bar"><button id="plus" aria-label="放大"><svg><use href="#i-plus"/></svg></button><button id="minus" aria-label="缩小"><svg><use href="#i-minus"/></svg></button><button id="center" title="定位到我" aria-label="定位到我"><svg><use href="#i-center"/></svg></button><button id="mapReset" title="全站范围" aria-label="全站范围"><svg><use href="#i-reset"/></svg></button></div>
-    <div id="mapLegend"><span>你</span><span>所选列车</span><span>其他列车</span></div>
+    <div id="mapLegend"><span>你</span><span>所选列车</span><span>其他列车</span><em>● 导览点</em></div>
    </div>
-   <div class="panelFoot">拖动平移 · 缩放查看站台 · 点按前往附近位置<br><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> · 模拟位置</div>
+   <div class="panelFoot"><span id="mapHint">拖动平移 · 缩放查看站台 · 点按前往附近位置</span><br><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> · 模拟位置</div>
   </section>
   <section id="ops">
    <div class="sectionTop"><h2>武昌发车</h2><button id="refresh" aria-label="刷新车次" title="刷新车次"><svg><use href="#i-reset"/></svg></button></div>
@@ -538,4 +638,4 @@ body.keyboard.tight #places #ops .search{align-self:stretch}
  </aside>
 </dialog>
 <dialog id="stops" aria-label="沿途时刻"></dialog>
-<script>(async function boot(N,l,_){const d=document.getElementById("bootText"),W=document.getElementById("retry"),U=Object.entries(N),L=U.filter(([,e])=>!e.late),s=window.wcnAssets={images:{},buffers:{}};function u(e){T=!0,console.error(e),d.textContent="\u52A0\u8F7D\u672A\u5B8C\u6210\uFF0C\u8BF7\u68C0\u67E5\u7F51\u7EDC\u540E\u91CD\u8BD5",W.hidden=!1}s.fail=u;const P="https://cdn.jsdelivr.net/gh/chrischan0737-sketch/wuchang-rail@292b2773be562d6238e9f29b5b235a817677d149/",f=new Map,D=L.reduce((e,[,o])=>e+o.size,l.size);let p=!1,T=!1;function m(e,o){if(e.late||T||o<=(f.get(e)||0))return;f.set(e,o);const a=Math.floor(100*[...f.values()].reduce((r,t)=>r+t,0)/D);d.textContent=a>=100?"\u6B63\u5728\u7ED8\u5236\u897F\u5E7F\u573A\u2026":"\u6B63\u5728\u52A0\u8F7D\u897F\u5E7F\u573A \xB7 "+a+"%"}const F=Promise.resolve().then(()=>caches.open("wcn-static-v1")).catch(()=>null);async function j(e,o){if(e.size!==o.size)return!1;const a=await crypto.subtle.digest("SHA-256",await e.arrayBuffer());return Array.from(new Uint8Array(a),r=>r.toString(16).padStart(2,"0")).join("")===o.sha}async function y(e){if(!e.sha||!globalThis.crypto?.subtle)return B(e);const o=await Promise.race([F,new Promise(r=>setTimeout(r,200))]);if(o)try{const r=await Promise.race([o.match(e.url),new Promise(t=>setTimeout(t,250))]);if(r){const t=await r.blob();if(await j(t,e))return m(e,e.size),t}}catch{}const a=await B(e);return o?.put(e.url,new Response(a)).catch(()=>{}),a}async function B(e){const o=!!globalThis.crypto?.subtle&&e.mirror,a=!!(o&&p);let r,t=!1,c;const g=new Promise(n=>r=n),I=[new AbortController,new AbortController];let v=performance.now(),A=v,w=0;async function x(n,i){const C=I[i];let R;function O(){clearTimeout(R),R=setTimeout(()=>C.abort(),3e4)}try{O();const H=e===l||e.url.startsWith("station/fixturesNorth.")?P.replace("292b2773be562d6238e9f29b5b235a817677d149","f542bb5363dcfcbe3638c235e534584ead2675e5"):P,h=await fetch((n?H:"")+e.url,{signal:C.signal,referrerPolicy:"no-referrer"});if(!h.ok)throw Error(e.url+" "+h.status);const S=h.body?.getReader(),z=[];let k=0;if(S)for(;;){const{done:q,value:M}=await S.read();if(q)break;O(),z.push(M),k+=M.length,i||(v=performance.now(),w=k),m(e,k)}else z.push(await h.arrayBuffer());const b=new Blob(z,{type:h.headers.get("content-type")||"application/octet-stream"});if(b.size!==e.size)throw Error("Incomplete "+e.url);if(o&&!await j(b,e))throw Error("Invalid "+e.url);return n&&!t&&e.probe&&(p=!0),m(e,b.size),b}finally{clearTimeout(R)}}try{const n=x(a,0);return o?(c=setInterval(()=>{const i=performance.now();(e===l&&i-A>6500&&w<e.size*.55||i-v>4500||!a&&p&&w<e.size*.65||e.probe&&i-A>2500&&w<e.size*.25)&&r()},300),n.catch(r),await Promise.any([n,g.then(()=>t?void 0:x(!a,1))])):await n}finally{t=!0,clearInterval(c),r(),I.forEach(n=>n.abort())}}async function E([e,o]){for(let a=0;a<2;a++)try{const r=new Response(await y(o));if(o.type==="bin"){const t=typeof DecompressionStream=="function"&&r.body?.pipeThrough?await new Response(r.body.pipeThrough(new DecompressionStream("gzip"))).arrayBuffer():(await import(_)).gunzipSync(new Uint8Array(await r.arrayBuffer())).buffer;if(t.byteLength!==o.length)throw Error("Incomplete "+e);s.buffers[e]=t}else{const t=new Image,c=URL.createObjectURL(await r.blob());try{t.src=c,await t.decode(),s.images[e]=t}finally{URL.revokeObjectURL(c)}}return}catch(r){if(a)throw r;await new Promise(t=>setTimeout(t,600))}}try{d.textContent="\u6B63\u5728\u52A0\u8F7D\u897F\u5E7F\u573A\u2026";const e=y(l).catch(()=>y(l));e.catch(u);const o=new Map;for(const t of L.sort(([c],[g])=>Number(g.startsWith("kloofendal"))-Number(c.startsWith("kloofendal"))))o.set(t[0],E(t));s.ready=Promise.all([e,...o.values()]),s.ready.catch(u),s.later=s.ready.then(()=>(performance.mark("west-resources"),Promise.all(U.filter(([,t])=>t.late).map(E)))),s.later.catch(t=>console.error(t)),await o.get("kloofendal_48d_partly_cloudy_puresky");const a=document.createElement("script"),r=URL.createObjectURL(new Blob([await e],{type:"text/javascript"}));a.src=r,a.onload=()=>URL.revokeObjectURL(r),a.onerror=t=>{URL.revokeObjectURL(r),u(t)},document.body.appendChild(a)}catch(e){u(e)}})({"fixtures":{"url":"station/fixtures.a2ecc96a2c04.bin","size":147823,"mirror":true,"sha":"a2ecc96a2c045a36cfa74e122dcaa1bdd120cdde83b90c93e162de4eeebe442f","probe":false,"type":"bin","late":false,"length":532108},"fixturesNorth":{"url":"station/fixturesNorth.5ef63f207ef9.bin","size":56159,"mirror":true,"sha":"5ef63f207ef928e5da95ccd38eae5e8bcff57b062fb126e1e27d2a82ca386df0","probe":false,"type":"bin","late":false,"length":151624},"garden":{"url":"station/garden.8f03b0a787cf.bin","size":228793,"mirror":true,"sha":"8f03b0a787cf6eaa1f5716b801bfda8d21ac4a0c3d513ba19c72f4365d870510","probe":false,"type":"bin","late":true,"length":509964},"granite_tile_03_diff":{"url":"station/granite_tile_03_diff.ec02ebd59f79.jpg","size":936699,"mirror":true,"sha":"ec02ebd59f792f2999f8440067055a1988699a3d6e02bbd620a27a1a6cbbd5c3","probe":false,"type":"jpg","late":true,"length":1056664},"granite_tile_03_nor_gl":{"url":"station/granite_tile_03_nor_gl.c08459474127.jpg","size":738146,"mirror":true,"sha":"c08459474127e388281f55dcb141e612b210c2f86e20135b204ef94bf87ff941","probe":false,"type":"jpg","late":true,"length":778769},"granite_tile_03_rough":{"url":"station/granite_tile_03_rough.634ddf89cca1.jpg","size":356384,"mirror":true,"sha":"634ddf89cca18cf2aca000ceef802d5a5c9884b8c44ec142ca2e8a7a4683b58c","probe":false,"type":"jpg","late":true,"length":375664},"granite_tile_04_diff":{"url":"station/granite_tile_04_diff.39a7a180afcf.jpg","size":821683,"mirror":true,"sha":"39a7a180afcf9d9af2e54d26989bd28b45a6b7ad75646632c139e4ef30a54480","probe":false,"type":"jpg","late":false,"length":918404},"granite_tile_04_nor_gl":{"url":"station/granite_tile_04_nor_gl.5c73eda4d9d5.jpg","size":646712,"mirror":true,"sha":"5c73eda4d9d510b7732eae8303027941fa9637a8e3b7984916c71c646f14d519","probe":false,"type":"jpg","late":false,"length":677810},"granite_tile_04_rough":{"url":"station/granite_tile_04_rough.144fb447d3ba.jpg","size":731764,"mirror":true,"sha":"144fb447d3ba62a2c48a5b2726e38c13071fca6bfd7343605c6ab4cd0b21117a","probe":false,"type":"jpg","late":false,"length":822862},"kloofendal_48d_partly_cloudy_puresky":{"url":"station/kloofendal_48d_partly_cloudy_puresky.09b2c0b31bfb.bin","size":954159,"mirror":true,"sha":"09b2c0b31bfb492f035c23d373331e4f3a56e0da282cd8ea2a7f61a7eaf54a86","probe":true,"type":"bin","late":false,"length":1435119},"marble_01_diff":{"url":"station/marble_01_diff.b10dabea976d.jpg","size":305029,"mirror":true,"sha":"b10dabea976d68baa976a0d4e8dac58789df8d26a1b50697f320106f1b00a229","probe":false,"type":"jpg","late":false,"length":305029},"marble_01_nor_gl":{"url":"station/marble_01_nor_gl.77c2a9b549a6.jpg","size":110230,"mirror":true,"sha":"77c2a9b549a6a408659f8197be91945aeb0abc33e697f1dd2ce24ee8dc7c2bc0","probe":false,"type":"jpg","late":false,"length":110230},"marble_01_rough":{"url":"station/marble_01_rough.a3e9f373d22a.jpg","size":91848,"mirror":true,"sha":"a3e9f373d22aebc449af73f6a18c9817e2146f17e567a083609ba8fbb62a72f5","probe":false,"type":"jpg","late":false,"length":91848},"west":{"url":"station/west.4f0daf398d86.bin","size":528235,"mirror":true,"sha":"4f0daf398d86b797490e1eed7011aaa0062c70591cd633b75265e6a1db5c55db","probe":false,"type":"bin","late":false,"length":1603844}},{"url":"station/app.43380ccd519b.js","size":1448460},"./station/inflate.b39c5132d7a2.js")</script></body></html>
+<script>(async function boot(N,l,_){const d=document.getElementById("bootText"),W=document.getElementById("retry"),U=Object.entries(N),L=U.filter(([,e])=>!e.late),s=window.wcnAssets={images:{},buffers:{}};function u(e){T=!0,console.error(e),d.textContent="\u52A0\u8F7D\u672A\u5B8C\u6210\uFF0C\u8BF7\u68C0\u67E5\u7F51\u7EDC\u540E\u91CD\u8BD5",W.hidden=!1}s.fail=u;const P="https://cdn.jsdelivr.net/gh/chrischan0737-sketch/wuchang-rail@292b2773be562d6238e9f29b5b235a817677d149/",f=new Map,D=L.reduce((e,[,o])=>e+o.size,l.size);let p=!1,T=!1;function m(e,o){if(e.late||T||o<=(f.get(e)||0))return;f.set(e,o);const a=Math.floor(100*[...f.values()].reduce((r,t)=>r+t,0)/D);d.textContent=a>=100?"\u6B63\u5728\u7ED8\u5236\u897F\u5E7F\u573A\u2026":"\u6B63\u5728\u52A0\u8F7D\u897F\u5E7F\u573A \xB7 "+a+"%"}const F=Promise.resolve().then(()=>caches.open("wcn-static-v1")).catch(()=>null);async function j(e,o){if(e.size!==o.size)return!1;const a=await crypto.subtle.digest("SHA-256",await e.arrayBuffer());return Array.from(new Uint8Array(a),r=>r.toString(16).padStart(2,"0")).join("")===o.sha}async function y(e){if(!e.sha||!globalThis.crypto?.subtle)return B(e);const o=await Promise.race([F,new Promise(r=>setTimeout(r,200))]);if(o)try{const r=await Promise.race([o.match(e.url),new Promise(t=>setTimeout(t,250))]);if(r){const t=await r.blob();if(await j(t,e))return m(e,e.size),t}}catch{}const a=await B(e);return o?.put(e.url,new Response(a)).catch(()=>{}),a}async function B(e){const o=!!globalThis.crypto?.subtle&&e.mirror,a=!!(o&&p);let r,t=!1,c;const g=new Promise(n=>r=n),I=[new AbortController,new AbortController];let v=performance.now(),A=v,w=0;async function x(n,i){const C=I[i];let R;function O(){clearTimeout(R),R=setTimeout(()=>C.abort(),3e4)}try{O();const H=e===l||e.url.startsWith("station/fixturesNorth.")?P.replace("292b2773be562d6238e9f29b5b235a817677d149","f542bb5363dcfcbe3638c235e534584ead2675e5"):P,h=await fetch((n?H:"")+e.url,{signal:C.signal,referrerPolicy:"no-referrer"});if(!h.ok)throw Error(e.url+" "+h.status);const S=h.body?.getReader(),z=[];let k=0;if(S)for(;;){const{done:q,value:M}=await S.read();if(q)break;O(),z.push(M),k+=M.length,i||(v=performance.now(),w=k),m(e,k)}else z.push(await h.arrayBuffer());const b=new Blob(z,{type:h.headers.get("content-type")||"application/octet-stream"});if(b.size!==e.size)throw Error("Incomplete "+e.url);if(o&&!await j(b,e))throw Error("Invalid "+e.url);return n&&!t&&e.probe&&(p=!0),m(e,b.size),b}finally{clearTimeout(R)}}try{const n=x(a,0);return o?(c=setInterval(()=>{const i=performance.now();(e===l&&i-A>6500&&w<e.size*.55||i-v>4500||!a&&p&&w<e.size*.65||e.probe&&i-A>2500&&w<e.size*.25)&&r()},300),n.catch(r),await Promise.any([n,g.then(()=>t?void 0:x(!a,1))])):await n}finally{t=!0,clearInterval(c),r(),I.forEach(n=>n.abort())}}async function E([e,o]){for(let a=0;a<2;a++)try{const r=new Response(await y(o));if(o.type==="bin"){const t=typeof DecompressionStream=="function"&&r.body?.pipeThrough?await new Response(r.body.pipeThrough(new DecompressionStream("gzip"))).arrayBuffer():(await import(_)).gunzipSync(new Uint8Array(await r.arrayBuffer())).buffer;if(t.byteLength!==o.length)throw Error("Incomplete "+e);s.buffers[e]=t}else{const t=new Image,c=URL.createObjectURL(await r.blob());try{t.src=c,await t.decode(),s.images[e]=t}finally{URL.revokeObjectURL(c)}}return}catch(r){if(a)throw r;await new Promise(t=>setTimeout(t,600))}}try{d.textContent="\u6B63\u5728\u52A0\u8F7D\u897F\u5E7F\u573A\u2026";const e=y(l).catch(()=>y(l));e.catch(u);const o=new Map;for(const t of L.sort(([c],[g])=>Number(g.startsWith("kloofendal"))-Number(c.startsWith("kloofendal"))))o.set(t[0],E(t));s.ready=Promise.all([e,...o.values()]),s.ready.catch(u),s.later=s.ready.then(()=>(performance.mark("west-resources"),Promise.all(U.filter(([,t])=>t.late).map(E)))),s.later.catch(t=>console.error(t)),await o.get("kloofendal_48d_partly_cloudy_puresky");const a=document.createElement("script"),r=URL.createObjectURL(new Blob([await e],{type:"text/javascript"}));a.src=r,a.onload=()=>URL.revokeObjectURL(r),a.onerror=t=>{URL.revokeObjectURL(r),u(t)},document.body.appendChild(a)}catch(e){u(e)}})({"fixtures":{"url":"station/fixtures.a2ecc96a2c04.bin","size":147823,"mirror":true,"sha":"a2ecc96a2c045a36cfa74e122dcaa1bdd120cdde83b90c93e162de4eeebe442f","probe":false,"type":"bin","late":false,"length":532108},"fixturesNorth":{"url":"station/fixturesNorth.5ef63f207ef9.bin","size":56159,"mirror":true,"sha":"5ef63f207ef928e5da95ccd38eae5e8bcff57b062fb126e1e27d2a82ca386df0","probe":false,"type":"bin","late":false,"length":151624},"garden":{"url":"station/garden.8f03b0a787cf.bin","size":228793,"mirror":true,"sha":"8f03b0a787cf6eaa1f5716b801bfda8d21ac4a0c3d513ba19c72f4365d870510","probe":false,"type":"bin","late":true,"length":509964},"granite_tile_03_diff":{"url":"station/granite_tile_03_diff.ec02ebd59f79.jpg","size":936699,"mirror":true,"sha":"ec02ebd59f792f2999f8440067055a1988699a3d6e02bbd620a27a1a6cbbd5c3","probe":false,"type":"jpg","late":true,"length":1056664},"granite_tile_03_nor_gl":{"url":"station/granite_tile_03_nor_gl.c08459474127.jpg","size":738146,"mirror":true,"sha":"c08459474127e388281f55dcb141e612b210c2f86e20135b204ef94bf87ff941","probe":false,"type":"jpg","late":true,"length":778769},"granite_tile_03_rough":{"url":"station/granite_tile_03_rough.634ddf89cca1.jpg","size":356384,"mirror":true,"sha":"634ddf89cca18cf2aca000ceef802d5a5c9884b8c44ec142ca2e8a7a4683b58c","probe":false,"type":"jpg","late":true,"length":375664},"granite_tile_04_diff":{"url":"station/granite_tile_04_diff.39a7a180afcf.jpg","size":821683,"mirror":true,"sha":"39a7a180afcf9d9af2e54d26989bd28b45a6b7ad75646632c139e4ef30a54480","probe":false,"type":"jpg","late":false,"length":918404},"granite_tile_04_nor_gl":{"url":"station/granite_tile_04_nor_gl.5c73eda4d9d5.jpg","size":646712,"mirror":true,"sha":"5c73eda4d9d510b7732eae8303027941fa9637a8e3b7984916c71c646f14d519","probe":false,"type":"jpg","late":false,"length":677810},"granite_tile_04_rough":{"url":"station/granite_tile_04_rough.144fb447d3ba.jpg","size":731764,"mirror":true,"sha":"144fb447d3ba62a2c48a5b2726e38c13071fca6bfd7343605c6ab4cd0b21117a","probe":false,"type":"jpg","late":false,"length":822862},"kloofendal_48d_partly_cloudy_puresky":{"url":"station/kloofendal_48d_partly_cloudy_puresky.09b2c0b31bfb.bin","size":954159,"mirror":true,"sha":"09b2c0b31bfb492f035c23d373331e4f3a56e0da282cd8ea2a7f61a7eaf54a86","probe":true,"type":"bin","late":false,"length":1435119},"marble_01_diff":{"url":"station/marble_01_diff.b10dabea976d.jpg","size":305029,"mirror":true,"sha":"b10dabea976d68baa976a0d4e8dac58789df8d26a1b50697f320106f1b00a229","probe":false,"type":"jpg","late":false,"length":305029},"marble_01_nor_gl":{"url":"station/marble_01_nor_gl.77c2a9b549a6.jpg","size":110230,"mirror":true,"sha":"77c2a9b549a6a408659f8197be91945aeb0abc33e697f1dd2ce24ee8dc7c2bc0","probe":false,"type":"jpg","late":false,"length":110230},"marble_01_rough":{"url":"station/marble_01_rough.a3e9f373d22a.jpg","size":91848,"mirror":true,"sha":"a3e9f373d22aebc449af73f6a18c9817e2146f17e567a083609ba8fbb62a72f5","probe":false,"type":"jpg","late":false,"length":91848},"west":{"url":"station/west.4f0daf398d86.bin","size":528235,"mirror":true,"sha":"4f0daf398d86b797490e1eed7011aaa0062c70591cd633b75265e6a1db5c55db","probe":false,"type":"bin","late":false,"length":1603844}},{"url":"station/app.dd7136931d90.js","size":1452080},"./station/inflate.b39c5132d7a2.js")</script></body></html>
