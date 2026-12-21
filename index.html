@@ -522,6 +522,20 @@ dialog::backdrop{backdrop-filter:blur(5px);background:#00132774}
  .hud .bar button,#zoom button{transition:transform .21s cubic-bezier(.2,.86,.36,1.35),color .14s,background-color .14s}
  .hud .bar button:active,#zoom button:active{transform:scale(.968);transition-duration:75ms}
 }
+/* Keep the full hit area. The glass stops short of each divider. */
+#tools button{position:relative;background:transparent}
+#tools button:after{
+ content:'';position:absolute;inset:0 5px;pointer-events:none;border-radius:inherit;
+ opacity:0;background-color:#e3f7ff20;transition:opacity .16s,transform .16s
+}
+#tools button:first-child:after{left:0}
+#tools button:last-child:after{right:0}
+#tools button:focus-visible{outline:none}
+#tools button:focus-visible:after{opacity:1;outline:2px solid var(--mint);outline-offset:-2px}
+#tools button:active{transform:none}
+#tools button:active:after{opacity:1;transform:scale(.967);background-color:#e3f7ff32}
+@media(hover:hover){#tools button:hover:after{opacity:1}}
+@media(prefers-reduced-motion:reduce){#tools button:active:after{transform:none}}
 </style></head>
 <body class="walking loading">
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
