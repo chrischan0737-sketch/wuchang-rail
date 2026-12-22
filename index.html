@@ -426,9 +426,37 @@ body:not(.walking) #bearing{display:none}
 #bearing:after{content:'';position:absolute;left:calc(50% - 5px);bottom:3px;border:5px solid transparent;border-bottom:8px solid var(--mint)}
 @media(max-width:1250px){#bearing{display:none}}
 dialog{background:#092136;border:1px solid #d3f1ff36;border-radius:21px}
-dialog::backdrop{backdrop-filter:blur(5px);background:#00132774}
+dialog::backdrop{background:#00132774}
 .panelHead{background:#061a2b}
-#pages button{border-radius:0;position:relative}
+/* One frosted surface per open panel keeps the scrolling content sharp. */
+@supports (backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px)){
+ @media not (prefers-reduced-transparency:reduce){
+  dialog{
+   background:linear-gradient(125deg,#d5f3ff0e,transparent 33%,transparent 78%,#82e6ff07),rgb(9 33 54 / .72);
+   -webkit-backdrop-filter:blur(21px) saturate(145%);
+   backdrop-filter:blur(21px) saturate(145%);
+   border-color:#d3f1ff45;
+   box-shadow:0 22px 72px #0006,inset 0 1px 0 #ffffff30,inset 0 -1px 0 #bdeaff12
+  }
+  dialog::backdrop{background:#00132755}
+  .panelHead{background:rgb(6 26 43 / .5)}
+ }
+}
+@media(prefers-contrast:more),(forced-colors:active){
+ dialog{background:#092136;-webkit-backdrop-filter:none;backdrop-filter:none}
+ .panelHead{background:#061a2b}
+}
+#pages button{border-radius:22px;position:relative;background:transparent;transition:color .16s,background-color .18s,box-shadow .18s}
+@media(hover:hover){
+ #pages button:enabled:not([aria-pressed=true]):hover{
+  color:var(--ink);background-color:#d6f2ff17;
+  box-shadow:inset 0 1px 0 #efffff26,inset 0 0 0 1px #d8f4ff0d
+ }
+ dialog :is(.actions button,.close):enabled:hover{background-color:#d6f2ff20}
+ #categories button:enabled:not([aria-pressed=true]):hover{background-color:#d6f2ff14;color:var(--ink)}
+ #services button.trainRow:enabled:hover,#jump button:enabled:hover{background-color:#d6f2ff12}
+}
+#pages button:enabled:not([aria-pressed=true]):active{background-color:#d6f2ff25}
 #pages button[aria-pressed=true]{background:transparent}
 #pages button[aria-pressed=true]:after{content:'';position:absolute;bottom:-1px;left:14%;right:14%;height:3px;background:var(--mint);border-radius:2px}
 #jump button{position:relative;padding-left:24px}
