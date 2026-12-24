@@ -10,11 +10,29 @@ jobs:
   board:
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    outputs:
+      retry: ${{ steps.fetch.outcome }}
     steps:
       - uses: actions/checkout@v4
       - name: Test validation and retry handling
         run: python3 .github/test_board.py
-      - name: Check station and date before publishing to the data branch
+      - name: Fetch and validate WCN departures
+        id: fetch
+        continue-on-error: true
+        run: python3 .github/board.py > "$RUNNER_TEMP/board.json"
+      - name: Publish validated departures
+        if: steps.fetch.outcome == 'success'
+        run: python3 .github/publish_board.py "$RUNNER_TEMP/board.json"
+
+  retry:
+    needs: board
+    if: needs.board.outputs.retry == 'failure'
+    # Use a separate runner pool if both endpoints failed on the first host.
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Retry both sources and publish only a validated snapshot
         run: |
           set -eu
           python3 .github/board.py > "$RUNNER_TEMP/board.json"
