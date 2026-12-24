@@ -79,7 +79,7 @@ def parse(page, now):
 def request(attempt):
     url = API if attempt % 2 else f'{URL}&refresh={time.time_ns()}'
     return subprocess.check_output([
-        'curl', '-fsSL', '--connect-timeout', '6', '--max-time', '15',
+        'curl', '-fsS', '--connect-timeout', '6', '--max-time', '15',
         '--max-filesize', '2000000', '-H', 'Cache-Control: no-cache', url
     ], timeout=18).decode('utf-8')
 

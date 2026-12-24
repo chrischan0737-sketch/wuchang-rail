@@ -42,4 +42,15 @@ def publish(snapshot, delays=(0, 3, 9, 18)):
 
 
 if __name__ == '__main__':
-    publish(Path(sys.argv[1]))
+    from board import validate
+    snapshot = Path(sys.argv[1])
+    data = json.loads(snapshot.read_bytes())
+    if set(data) != {'at','date','rows'} or not isinstance(data['at'], int) or not -60 <= time.time()-data['at']/1000 <= 1800:
+        raise ValueError('Invalid timestamp or fields')
+    if not isinstance(data['rows'],list) or not 1 <= len(data['rows']) <= 1200:
+        raise ValueError('Invalid row count')
+    for i,row in enumerate(data['rows']):
+        if not isinstance(row,list):
+            raise ValueError('Invalid row')
+        validate(row,i)
+    publish(snapshot)

@@ -4,36 +4,57 @@ on:
   schedule:
     - cron: '4-59/10 * * * *'
 permissions:
-  contents: write
+  contents: read
 concurrency: wuchang-board
 jobs:
-  board:
+  fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 4
     outputs:
-      retry: ${{ steps.fetch.outcome }}
+      data: ${{ steps.pull.outputs.data }}
+      result: ${{ steps.pull.outcome }}
     steps:
-      - uses: actions/checkout@v4
-      - name: Test validation and retry handling
-        run: python3 .github/test_board.py
-      - name: Fetch and validate WCN departures
-        id: fetch
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - run: python3 .github/test_board.py
+      - id: pull
         continue-on-error: true
-        run: python3 .github/board.py > "$RUNNER_TEMP/board.json"
-      - name: Publish validated departures
-        if: steps.fetch.outcome == 'success'
-        run: python3 .github/publish_board.py "$RUNNER_TEMP/board.json"
-
+        run: |
+          set -euo pipefail
+          python3 .github/board.py > "$RUNNER_TEMP/board.json"
+          echo "data=$(base64 -w0 "$RUNNER_TEMP/board.json")" >> "$GITHUB_OUTPUT"
   retry:
-    needs: board
-    if: needs.board.outputs.retry == 'failure'
-    # Use a separate runner pool if both endpoints failed on the first host.
+    needs: fetch
+    if: needs.fetch.outputs.result == 'failure'
     runs-on: ubuntu-24.04-arm
-    timeout-minutes: 5
+    timeout-minutes: 4
+    outputs:
+      data: ${{ steps.pull.outputs.data }}
+      result: ${{ steps.pull.outcome }}
     steps:
-      - uses: actions/checkout@v4
-      - name: Retry both sources and publish only a validated snapshot
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - run: python3 .github/test_board.py
+      - id: pull
+        run: |
+          set -euo pipefail
+          python3 .github/board.py > "$RUNNER_TEMP/board.json"
+          echo "data=$(base64 -w0 "$RUNNER_TEMP/board.json")" >> "$GITHUB_OUTPUT"
+  publish:
+    needs: [fetch, retry]
+    if: ${{ !cancelled() && (needs.fetch.outputs.data != '' || needs.retry.outputs.data != '') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - name: Validate again and publish to board
+        env:
+          SNAPSHOT: ${{ needs.fetch.outputs.data || needs.retry.outputs.data }}
         run: |
           set -eu
-          python3 .github/board.py > "$RUNNER_TEMP/board.json"
+          printf '%s' "$SNAPSHOT" | base64 -d > "$RUNNER_TEMP/board.json"
           python3 .github/publish_board.py "$RUNNER_TEMP/board.json"
