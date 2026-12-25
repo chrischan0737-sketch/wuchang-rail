@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-2Ie4jk22Yse75VN9ZS2QziUEA73kcdeK8VWNqQpKAOE=' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' blob: https://api.github.com https://raw.githubusercontent.com https://cdn.jsdelivr.net; worker-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-ti98TpVkIlinHGJ+IVQ0AHuLyc4zAsJgoBmGppAmhQc=' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' blob: https://api.github.com https://raw.githubusercontent.com https://cdn.jsdelivr.net; worker-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b2032">
@@ -106,7 +106,7 @@ dialog::backdrop{background:#02101c92}
 #changeTrip .close{padding:0 22px}
 #pages{gap:6px}
 #pages button{font-size:16px;color:var(--soft);padding:0 19px}
-#pages button[aria-pressed=true],#categories button[aria-pressed=true]{background:#6eeed721;color:var(--mint)}
+#pages button[aria-pressed=true],:is(#categories,#levels) button[aria-pressed=true]{background:#6eeed721;color:var(--mint)}
 #destinations,aside,#maps,#ops{display:flex;min-height:0;flex:1;min-width:0}
 #destinations,#maps,#ops{flex-direction:column;padding:0 22px}
 #maps{flex:1.2}
@@ -119,7 +119,7 @@ dialog::backdrop{background:#02101c92}
 .search input::placeholder{color:#a2bbc9;font-size:14px}
 #destinations .search{width:min(45%,310px)}
 #categories{flex-wrap:wrap;gap:6px;padding:0 0 14px;border-bottom:1px solid var(--line)}
-#categories button{border-radius:999px;min-height:36px;padding:0 13px;color:var(--soft)}
+:is(#categories,#levels) button{border-radius:999px;min-height:36px;padding:0 13px;color:var(--soft)}
 #jump{display:grid;align-content:start;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 20px;flex:1}
 #jump button{min-width:0;min-height:65px;border-radius:0;text-align:left;justify-content:flex-start;white-space:normal;padding:8px 6px;gap:11px;font-size:15px}
 #jump button svg{color:#98c5d7;flex:none}
@@ -457,24 +457,24 @@ dialog::backdrop{background:#00132774}
  --lens-edge:inset 0 1px 0 #efffff59,inset 0 0 0 1px #adffef36,0 2px 5px #00152635;
  --lens-tint:#61ecd423
 }
-:is(#pages,#levels){
+#pages{
  position:relative;isolation:isolate;gap:3px;padding:3px;border-radius:99px;
  background:#01142566;box-shadow:inset 0 1px 3px #00132466,inset 0 0 0 1px #d5f6ff19
 }
-:is(#pages,#levels) button{
+#pages button{
  border-radius:99px;background:transparent;color:#bed5e3;
  transition:color .16s,background-color .16s,box-shadow .16s
 }
-:is(#pages,#levels) button[aria-pressed=true]{
+#pages button[aria-pressed=true]{
  background:var(--lens-face);box-shadow:var(--lens-edge);color:var(--mint);transition:color .16s
 }
-:is(#pages,#levels) button:enabled:not([aria-pressed=true]):active{background-color:#dbffff22}
+#pages button:enabled:not([aria-pressed=true]):active{background-color:#dbffff22}
 @media(hover:hover){
- :is(#pages,#levels) button:enabled:not([aria-pressed=true]):hover{
+ #pages button:enabled:not([aria-pressed=true]):hover{
   color:var(--ink);background:#d6f2ff12;box-shadow:inset 0 1px 0 #efffff1c
  }
  dialog :is(.actions button,.close):enabled:hover{background-color:#d6f2ff20}
- #categories button:enabled:not([aria-pressed=true]):hover{background-color:#d6f2ff14;color:var(--ink)}
+ :is(#categories,#levels) button:enabled:not([aria-pressed=true]):hover{background-color:#d6f2ff14;color:var(--ink)}
 }
 /* Keep row boundaries still and reserve the stronger highlight for the action. */
 #ops .columns{background:#c8ecff0a;border-radius:10px;color:#c2d9e9}
@@ -525,8 +525,8 @@ dialog::backdrop{background:#00132774}
 #jump button svg{display:none}
 #jump button small{color:#b5d4e5}
 #maps h2{font-size:16px}
-#levels{display:flex;margin-left:auto}
-#levels button{font-size:13px;min-height:38px;padding:0 10px}
+#levels{display:flex;gap:6px;margin-left:auto}
+:is(#categories,#levels) button:enabled:not([aria-pressed=true]):active{background-color:#dbffff22}
 
 #map{background-color:#0a2437}
 #mapLegend em{display:none;font-style:normal}
@@ -555,7 +555,7 @@ dialog::backdrop{background:#00132774}
  #tag{font-size:12px}#info{bottom:calc(var(--bottom) + 62px)}
  .bar{padding:3px}.bar button{min-height:44px}#modes button{min-width:65px}
  #jump button{--indent:17px;gap:3px}
- #levels button{min-height:42px;min-width:45px;padding:0 8px}
+ #levels{gap:2px}#levels button{font-size:13px;min-height:42px;min-width:45px;padding:0 8px}
 }
 @media(max-width:640px){
  #modes button{min-width:55px;border-radius:24px}
@@ -591,8 +591,8 @@ dialog::backdrop{background:#00132774}
 /* The resting selection stays on the native button. Only the transition
    uses a lens, so resizing, focus and reduced motion need no extra layout. */
 @media(prefers-reduced-motion:no-preference){
- #modes,#levels{position:relative;isolation:isolate}
- #modes.lensing button,:is(#levels,#pages).lensing button[aria-pressed]{
+ #modes{position:relative;isolation:isolate}
+ #modes.lensing button,#pages.lensing button[aria-pressed]{
   box-shadow:none;
   background:transparent;color:var(--ink);transition:none
  }
@@ -600,7 +600,7 @@ dialog::backdrop{background:#00132774}
   animation:ink-settle .24s linear both
  }
  @keyframes ink-settle{0%,76%{color:var(--ink)}100%{color:#052d36}}
- :is(#modes,#levels,#pages).lensing:before{
+ :is(#modes,#pages).lensing:before{
   content:'';position:absolute;pointer-events:none;z-index:-1;
   top:var(--lens-top);left:var(--lens-left);width:var(--lens-width);height:var(--lens-height);
   border-radius:var(--lens-radius);
@@ -608,7 +608,7 @@ dialog::backdrop{background:#00132774}
   box-shadow:inset 0 1px 0 #ffffff84,inset 0 0 0 1px #adffef4d,0 2px 6px #00142625;
   animation:glide .24s cubic-bezier(.26,.65,.29,1) both
  }
- :is(#levels,#pages).lensing:before{background:var(--lens-face);box-shadow:var(--lens-edge)}
+ #pages.lensing:before{background:var(--lens-face);box-shadow:var(--lens-edge)}
  @keyframes glide{
   from{transform:translateX(var(--lens-dx)) scaleX(var(--lens-scale));background-color:#67ffe053}
   42%{transform:translateX(calc(var(--lens-dx) * .32)) scale(1.085,.966)}
@@ -640,10 +640,10 @@ dialog::backdrop{background:#00132774}
 
 /* Long press only. Resting, hover and tap styles stay unchanged. */
 button{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
-:is(.bar,#pages,#levels,#categories,.actions) button{touch-action:none}
-:is(.bar,#categories,.actions).sliding{isolation:isolate}
-:is(.bar:not(#zoom),#categories,.actions).sliding{position:relative}
-:is(#pages,#levels,#categories,.bar,.actions).sliding:before{
+:is(.bar,#pages,.actions) button{touch-action:none}
+:is(.bar,.actions).sliding{isolation:isolate}
+:is(.bar:not(#zoom),.actions).sliding{position:relative}
+:is(#pages,.bar,.actions).sliding:before{
  content:'';position:absolute;pointer-events:none;z-index:-1;border-radius:99px;
  top:0;left:0;width:var(--slide-w);height:var(--slide-h);
  transform:translate(var(--slide-x),var(--slide-y));
@@ -651,10 +651,10 @@ button{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
  box-shadow:var(--lens-edge,inset 0 1px 0 #ffffff84,inset 0 0 0 1px #adffef4d)
 }
 .sliding.outside:before{opacity:.3}
-:is(#modes,#levels,#pages,#categories,.bar,.actions).sliding button:enabled{
+:is(#modes,#pages,.bar,.actions).sliding button:enabled{
  background:transparent!important;box-shadow:none!important;transform:none;transition:none;color:var(--ink)
 }
-:is(#modes,#levels,#pages,#categories,.bar,.actions).sliding button.preview:enabled{color:var(--mint)}
+:is(#modes,#pages,.bar,.actions).sliding button.preview:enabled{color:var(--mint)}
 :is(.hud .bar,#zoom).sliding button:after{opacity:0!important}
 #services button.preview:before{opacity:1}
 #jump button.preview:after{border-color:var(--mint)}
@@ -833,4 +833,4 @@ button.preview:not(.sliding button){color:var(--mint)}
 </dialog>
 <dialog id="stops" aria-label="沿途时刻"></dialog>
 <script>(()=>{function unpack(k,i){const w=new Uint8Array(k),l=new Uint8Array(w.length);l.set(w.subarray(0,i));let d=i;for(let p=0;p<4;p++){let b=0;for(let h=i+p;h<l.length;h+=4)l[h]=w[d++]+b,i&&(b=l[h])}return l.buffer}async function boot(k,i,w,l){const d=document.getElementById("bootText"),p=document.getElementById("retry");p.onclick=()=>location.reload();const b=Object.entries(k),h=b.filter(([,e])=>!e.late),s=window.wcnAssets={images:{},buffers:{}};function g(e){A=!0,console.error(e),d.textContent="\u52A0\u8F7D\u672A\u5B8C\u6210\uFF0C\u8BF7\u68C0\u67E5\u7F51\u7EDC\u540E\u91CD\u8BD5",p.hidden=!1}s.fail=g;const x="https://cdn.jsdelivr.net/gh/chrischan0737-sketch/wuchang-rail@292b2773be562d6238e9f29b5b235a817677d149/",v=new Map,K=h.reduce((e,[,t])=>e+t.size,i.size);let U=!1,A=!1,E=-1,I;const Q=new Promise(e=>I=e);function z(e,t){if(e.parent&&(t=Math.floor(t*e.parent.size/e.size),e=e.parent),e.late||A||t<=(v.get(e)||0))return;v.set(e,t);const a=Math.min(100,Math.floor(100*[...v.values()].reduce((r,o)=>r+o,0)/K));a!==E&&(E=a,a>=85&&I(),d.textContent=a>=100?"\u6B63\u5728\u7ED8\u5236\u897F\u5E7F\u573A\u2026":"\u6B63\u5728\u52A0\u8F7D\u897F\u5E7F\u573A \xB7 "+a+"%")}const S=Promise.resolve().then(()=>caches.open("wcn-static-v1")).catch(()=>null),M=new URL("station/",location.href).href,V=new Set([i,l,{url:w},...b.flatMap(([,e])=>[e,e.original])].filter(Boolean).map(e=>new URL(e.url,location.href).href));s.prune=async()=>{try{const e=await S;if(!e)return;for(const t of await e.keys())t.url.startsWith(M)&&/^[\w-]+\.[a-f0-9]{12}\.(js|jpg|png|webp|bin)$/.test(t.url.slice(M.length))&&!V.has(t.url)&&await e.delete(t)}catch(e){console.warn("Station cache cleanup skipped",e)}};async function C(e,t){if(e.size!==t.size)return!1;const a=await crypto.subtle.digest("SHA-256",await e.arrayBuffer());return Array.from(new Uint8Array(a),r=>r.toString(16).padStart(2,"0")).join("")===t.sha}async function f(e,t=!1){if(!e.sha||!globalThis.crypto?.subtle)return t?null:N(e);const a=await Promise.race([S,new Promise(o=>setTimeout(o,200))]);if(a)try{const o=await Promise.race([a.match(e.url),new Promise(n=>setTimeout(n,250))]);if(o){const n=await o.blob();if(await C(n,e))return z(e,e.size),n}}catch{}if(t)return null;const r=await N(e);return a?.put(e.url,new Response(r)).catch(()=>{}),r}async function N(e){const t=!!globalThis.crypto?.subtle&&e.mirror,a=!!(t&&U);let r,o=!1,n;const u=new Promise(c=>r=c),D=[new AbortController,new AbortController];let L=performance.now(),F=L,P=0;async function G(c,m){const H=D[m];let j;function $(){clearTimeout(j),j=setTimeout(()=>H.abort(),e.original?.mirror?5500:3e4)}try{$();const X=e===i||e.url.startsWith("station/fixturesNorth.")?x.replace("292b2773be562d6238e9f29b5b235a817677d149","f542bb5363dcfcbe3638c235e534584ead2675e5"):x,y=await fetch((c?X:"")+e.url,{signal:H.signal,referrerPolicy:"no-referrer",priority:e===i?"high":e.late?"low":"auto"});if(!y.ok)throw Error(e.url+" "+y.status);const q=y.body?.getReader(),T=[];let B=0;if(q)for(;;){const{done:Y,value:J}=await q.read();if(Y)break;$(),T.push(J),B+=J.length,m||(L=performance.now(),P=B),z(e,B)}else T.push(await y.arrayBuffer());const R=new Blob(T,{type:y.headers.get("content-type")||"application/octet-stream"});if(R.size!==e.size)throw Error("Incomplete "+e.url);if(e.sha&&globalThis.crypto?.subtle&&!await C(R,e))throw Error("Invalid "+e.url);return c&&!o&&e.probe&&(U=!0),z(e,R.size),R}finally{clearTimeout(j)}}try{const c=G(a,0);return t?(n=setInterval(()=>{const m=performance.now();(e===i&&m-F>6500&&P<e.size*.55||m-L>4500||!a&&U&&P<e.size*.65||e.probe&&m-F>2500&&P<e.size*.25)&&r()},300),c.catch(r),await Promise.any([c,u.then(()=>o?void 0:G(!a,1))])):await c}finally{o=!0,clearInterval(n),r(),D.forEach(c=>c.abort())}}async function O([e,t]){for(let a=0;a<2;a++)try{let r=t,o;if(t.original&&!a&&(o=await f({...t.original,parent:t},!0),o&&(r=t.original)),a&&t.original&&(r={...t.original,parent:t,probe:t.probe}),o??=await f(r),t.late&&await s.ready,t.type==="bin"){const n=new Response(o),u=typeof DecompressionStream=="function"&&n.body?.pipeThrough?await new Response(n.body.pipeThrough(new DecompressionStream("gzip"))).arrayBuffer():(await import(w)).gunzipSync(new Uint8Array(await n.arrayBuffer())).buffer;if(u.byteLength!==r.length)throw Error("Incomplete "+e);s.buffers[e]=r.header===void 0?u:unpack(u,r.header)}else{const n=new Image,u=URL.createObjectURL(o);try{n.src=u,await n.decode(),s.images[e]=n}finally{URL.revokeObjectURL(u)}}return}catch(r){if(a)throw r;await new Promise(o=>setTimeout(o,600))}}function W(e){return new Promise((t,a)=>{const r=document.createElement("script"),o=URL.createObjectURL(new Blob([e],{type:"text/javascript"}));r.src=o,r.onload=()=>{URL.revokeObjectURL(o),t()},r.onerror=n=>{URL.revokeObjectURL(o),a(n)},document.body.appendChild(r)})}try{d.textContent="\u6B63\u5728\u52A0\u8F7D\u897F\u5E7F\u573A\u2026";const e=f(i).catch(()=>f(i));e.catch(g);const t=new Map;for(const r of h.sort(([o],[n])=>Number(n.startsWith("kloofendal"))-Number(o.startsWith("kloofendal"))))t.set(r[0],O(r));s.models=Promise.all(["fixtures","west","fixturesNorth"].map(r=>t.get(r))),s.ready=Promise.all([e,s.models,...t.values()]),s.ready.then(()=>performance.mark("west-resources"),g),s.later=Promise.race([Q,s.ready]).then(()=>Promise.all(b.filter(([,r])=>r.late).map(O))),s.later.catch(r=>console.error(r));const a=W(await e);Promise.all([a,f(l).catch(()=>f(l))]).then(([,r])=>W(r)).catch(r=>console.warn("Glass controls",r)),await a}catch(e){g(e)}}
-;boot({"fixtures":{"url":"station/fixtures.83d9a2c8e998.bin","size":137328,"sha":"83d9a2c8e998cfdb1da79c18f9c8c5e50f784749a68f492f868a34b10acbb889","probe":false,"type":"bin","late":false,"length":532108,"header":0,"original":{"url":"station/fixtures.a2ecc96a2c04.bin","size":147823,"sha":"a2ecc96a2c045a36cfa74e122dcaa1bdd120cdde83b90c93e162de4eeebe442f","mirror":true,"length":532108}},"fixturesNorth":{"url":"station/fixturesNorth.58fcc3c8c6bd.bin","size":52183,"sha":"58fcc3c8c6bd68fcc6a83a826080309aef9f55581053a22a40fb559fe1e9e989","probe":false,"type":"bin","late":false,"length":151624,"header":0,"original":{"url":"station/fixturesNorth.5ef63f207ef9.bin","size":56159,"sha":"5ef63f207ef928e5da95ccd38eae5e8bcff57b062fb126e1e27d2a82ca386df0","mirror":true,"length":151624}},"garden":{"url":"station/garden.3941e8c807c8.bin","size":203581,"sha":"3941e8c807c840875d6a506398a263a15f77a25d7ca412490033fb50ad4733c3","probe":false,"type":"bin","late":true,"length":509964,"header":0,"original":{"url":"station/garden.8f03b0a787cf.bin","size":228793,"sha":"8f03b0a787cf6eaa1f5716b801bfda8d21ac4a0c3d513ba19c72f4365d870510","mirror":true,"length":509964}},"granite_tile_03_diff":{"url":"station/granite_tile_03_diff.a150d5354291.webp","size":401516,"sha":"a150d535429182ddb2873fbef91e7899ce0c5b1f62528c99d349a85b5217c5d4","probe":false,"type":"webp","late":true,"length":1056664},"granite_tile_03_nor_gl":{"url":"station/granite_tile_03_nor_gl.0d03ff92bec2.webp","size":332534,"sha":"0d03ff92bec24ed4c53517651de61e318a80690471dd7074b92cd5f1edb3abca","probe":false,"type":"webp","late":true,"length":778769},"granite_tile_03_rough":{"url":"station/granite_tile_03_rough.847cd8b0c454.webp","size":12006,"sha":"847cd8b0c45496df3ea66335ee1434837f576d8334d668da8262ea115f702b79","probe":false,"type":"webp","late":true,"length":375664},"granite_tile_04_diff":{"url":"station/granite_tile_04_diff.2758c547f82f.webp","size":342252,"sha":"2758c547f82f83ff86194c1acd3413d55112f36d8a6161fcb241c49982a34551","probe":false,"type":"webp","late":false,"length":918404},"granite_tile_04_nor_gl":{"url":"station/granite_tile_04_nor_gl.d7806f2ca745.webp","size":263960,"sha":"d7806f2ca745ecb6ff724aac7eb91d7285b40b638c96f011694eecc12e892b9a","probe":false,"type":"webp","late":false,"length":677810},"granite_tile_04_rough":{"url":"station/granite_tile_04_rough.6cefb2af7abe.webp","size":304822,"sha":"6cefb2af7abee8c725ccf8f1b13af9610a865c080c36fad431e0f53fbaf99370","probe":false,"type":"webp","late":false,"length":822862},"kloofendal_48d_partly_cloudy_puresky":{"url":"station/kloofendal_48d_partly_cloudy_puresky.b38f8d35dba2.bin","size":628676,"sha":"b38f8d35dba29d512923085687fb798854fc30618df2ae774a94393d7aad02c9","probe":true,"type":"bin","late":false,"length":2097202,"header":50,"original":{"url":"station/kloofendal_48d_partly_cloudy_puresky.09b2c0b31bfb.bin","size":954159,"sha":"09b2c0b31bfb492f035c23d373331e4f3a56e0da282cd8ea2a7f61a7eaf54a86","mirror":true,"length":1435119}},"marble_01_diff":{"url":"station/marble_01_diff.4d225ba2f65e.webp","size":101150,"sha":"4d225ba2f65e53637471e794a6198bd9c3b2f7a9dc4aee2f0f2ca63b1af06dfb","probe":false,"type":"webp","late":false,"length":305029},"marble_01_nor_gl":{"url":"station/marble_01_nor_gl.fe90182c1386.webp","size":25040,"sha":"fe90182c138679a0332dd68c6ed660b0b41a828dc601b16b49aab16ea56d8abf","probe":false,"type":"webp","late":false,"length":110230},"marble_01_rough":{"url":"station/marble_01_rough.c1b7e337d58f.webp","size":16162,"sha":"c1b7e337d58fbbc505009626f30698d13d7ec128951913d26ba78526391512f0","probe":false,"type":"webp","late":false,"length":91848},"west":{"url":"station/west.f0adc3f19b3c.bin","size":433667,"sha":"f0adc3f19b3c9eb5a63617a542b9cdf819965ce6c3932983978c9d1a39b7af51","probe":false,"type":"bin","late":false,"length":1603844,"header":0,"original":{"url":"station/west.4f0daf398d86.bin","size":528235,"sha":"4f0daf398d86b797490e1eed7011aaa0062c70591cd633b75265e6a1db5c55db","mirror":true,"length":1603844}}},{"url":"station/app.f415cd44852b.js","size":1460089,"sha":"f415cd44852b5f6339c08781d66f59ee668c84f1bdaddbc60db6e1b0e83b1fc2"},"./station/inflate.b39c5132d7a2.js",{"url":"station/controls.1fbb7d395359.js","size":339548,"sha":"1fbb7d3953592a3ac8c04e64dafbedda30aabde584a2ee2878d3ae33d112c0fa","late":true})})()</script></body></html>
+;boot({"fixtures":{"url":"station/fixtures.83d9a2c8e998.bin","size":137328,"sha":"83d9a2c8e998cfdb1da79c18f9c8c5e50f784749a68f492f868a34b10acbb889","probe":false,"type":"bin","late":false,"length":532108,"header":0,"original":{"url":"station/fixtures.a2ecc96a2c04.bin","size":147823,"sha":"a2ecc96a2c045a36cfa74e122dcaa1bdd120cdde83b90c93e162de4eeebe442f","mirror":true,"length":532108}},"fixturesNorth":{"url":"station/fixturesNorth.58fcc3c8c6bd.bin","size":52183,"sha":"58fcc3c8c6bd68fcc6a83a826080309aef9f55581053a22a40fb559fe1e9e989","probe":false,"type":"bin","late":false,"length":151624,"header":0,"original":{"url":"station/fixturesNorth.5ef63f207ef9.bin","size":56159,"sha":"5ef63f207ef928e5da95ccd38eae5e8bcff57b062fb126e1e27d2a82ca386df0","mirror":true,"length":151624}},"garden":{"url":"station/garden.3941e8c807c8.bin","size":203581,"sha":"3941e8c807c840875d6a506398a263a15f77a25d7ca412490033fb50ad4733c3","probe":false,"type":"bin","late":true,"length":509964,"header":0,"original":{"url":"station/garden.8f03b0a787cf.bin","size":228793,"sha":"8f03b0a787cf6eaa1f5716b801bfda8d21ac4a0c3d513ba19c72f4365d870510","mirror":true,"length":509964}},"granite_tile_03_diff":{"url":"station/granite_tile_03_diff.a150d5354291.webp","size":401516,"sha":"a150d535429182ddb2873fbef91e7899ce0c5b1f62528c99d349a85b5217c5d4","probe":false,"type":"webp","late":true,"length":1056664},"granite_tile_03_nor_gl":{"url":"station/granite_tile_03_nor_gl.0d03ff92bec2.webp","size":332534,"sha":"0d03ff92bec24ed4c53517651de61e318a80690471dd7074b92cd5f1edb3abca","probe":false,"type":"webp","late":true,"length":778769},"granite_tile_03_rough":{"url":"station/granite_tile_03_rough.847cd8b0c454.webp","size":12006,"sha":"847cd8b0c45496df3ea66335ee1434837f576d8334d668da8262ea115f702b79","probe":false,"type":"webp","late":true,"length":375664},"granite_tile_04_diff":{"url":"station/granite_tile_04_diff.2758c547f82f.webp","size":342252,"sha":"2758c547f82f83ff86194c1acd3413d55112f36d8a6161fcb241c49982a34551","probe":false,"type":"webp","late":false,"length":918404},"granite_tile_04_nor_gl":{"url":"station/granite_tile_04_nor_gl.d7806f2ca745.webp","size":263960,"sha":"d7806f2ca745ecb6ff724aac7eb91d7285b40b638c96f011694eecc12e892b9a","probe":false,"type":"webp","late":false,"length":677810},"granite_tile_04_rough":{"url":"station/granite_tile_04_rough.6cefb2af7abe.webp","size":304822,"sha":"6cefb2af7abee8c725ccf8f1b13af9610a865c080c36fad431e0f53fbaf99370","probe":false,"type":"webp","late":false,"length":822862},"kloofendal_48d_partly_cloudy_puresky":{"url":"station/kloofendal_48d_partly_cloudy_puresky.b38f8d35dba2.bin","size":628676,"sha":"b38f8d35dba29d512923085687fb798854fc30618df2ae774a94393d7aad02c9","probe":true,"type":"bin","late":false,"length":2097202,"header":50,"original":{"url":"station/kloofendal_48d_partly_cloudy_puresky.09b2c0b31bfb.bin","size":954159,"sha":"09b2c0b31bfb492f035c23d373331e4f3a56e0da282cd8ea2a7f61a7eaf54a86","mirror":true,"length":1435119}},"marble_01_diff":{"url":"station/marble_01_diff.4d225ba2f65e.webp","size":101150,"sha":"4d225ba2f65e53637471e794a6198bd9c3b2f7a9dc4aee2f0f2ca63b1af06dfb","probe":false,"type":"webp","late":false,"length":305029},"marble_01_nor_gl":{"url":"station/marble_01_nor_gl.fe90182c1386.webp","size":25040,"sha":"fe90182c138679a0332dd68c6ed660b0b41a828dc601b16b49aab16ea56d8abf","probe":false,"type":"webp","late":false,"length":110230},"marble_01_rough":{"url":"station/marble_01_rough.c1b7e337d58f.webp","size":16162,"sha":"c1b7e337d58fbbc505009626f30698d13d7ec128951913d26ba78526391512f0","probe":false,"type":"webp","late":false,"length":91848},"west":{"url":"station/west.f0adc3f19b3c.bin","size":433667,"sha":"f0adc3f19b3c9eb5a63617a542b9cdf819965ce6c3932983978c9d1a39b7af51","probe":false,"type":"bin","late":false,"length":1603844,"header":0,"original":{"url":"station/west.4f0daf398d86.bin","size":528235,"sha":"4f0daf398d86b797490e1eed7011aaa0062c70591cd633b75265e6a1db5c55db","mirror":true,"length":1603844}}},{"url":"station/app.1f0cc7ff61e2.js","size":1460001,"sha":"1f0cc7ff61e28f1537075f90707b402548095344cb5733f5a8a832556aa78543"},"./station/inflate.b39c5132d7a2.js",{"url":"station/controls.cba0c24fc5b8.js","size":339237,"sha":"cba0c24fc5b8790d021a854552e2ace6b357c6cd9e5a7caab7dc1e835856b9c7","late":true})})()</script></body></html>
