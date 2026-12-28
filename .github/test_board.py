@@ -43,6 +43,7 @@ class BoardTest(unittest.TestCase):
             command = args[0]
             self.assertEqual(command[command.index('--max-time')+1], str(limit))
             self.assertGreater(opts['timeout'], limit)
+            self.assertEqual(command[-1], board.API if attempt == 1 else board.URL)
 
     def test_exhausted(self):
         with patch('board.request', return_value=''), self.assertRaises(RuntimeError):

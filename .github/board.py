@@ -77,7 +77,9 @@ def parse(page, now):
 
 
 def request(attempt):
-    url = API if attempt % 2 else f'{URL}&refresh={time.time_ns()}'
+    # Keep the station URL stable so a shared 10-minute page can serve
+    # departures even while the station API is unavailable.
+    url = API if attempt % 2 else URL
     # The station page can wait a full minute for its own upstream.
     # Keep fast failure on the separate API and bound each job to two pairs.
     limit = 15 if attempt % 2 else 80
