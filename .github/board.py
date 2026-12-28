@@ -78,13 +78,16 @@ def parse(page, now):
 
 def request(attempt):
     url = API if attempt % 2 else f'{URL}&refresh={time.time_ns()}'
+    # The station page can wait a full minute for its own upstream.
+    # Keep fast failure on the separate API and bound each job to two pairs.
+    limit = 15 if attempt % 2 else 80
     return subprocess.check_output([
-        'curl', '-fsS', '--connect-timeout', '6', '--max-time', '15',
+        'curl', '-fsS', '--connect-timeout', '6', '--max-time', str(limit),
         '--max-filesize', '2000000', '-H', 'Cache-Control: no-cache', url
-    ], timeout=18).decode('utf-8')
+    ], timeout=limit + 5).decode('utf-8')
 
 
-def fetch(delays=(0, 3, 10, 20)):
+def fetch(delays=(0, 1, 3, 1)):
     for attempt, delay in enumerate(delays, 1):
         if delay:
             time.sleep(delay)

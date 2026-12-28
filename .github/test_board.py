@@ -35,6 +35,15 @@ class BoardTest(unittest.TestCase):
             self.assertEqual(data['at'], int(NOW*1000))
             self.assertEqual(data['rows'][0][4], '检票口 2')
 
+    @patch('board.subprocess.check_output', return_value=PAGE.encode())
+    def test_html_has_time_for_upstream(self, run):
+        for attempt, limit in [(1, 15), (2, 80)]:
+            board.request(attempt)
+            args, opts = run.call_args
+            command = args[0]
+            self.assertEqual(command[command.index('--max-time')+1], str(limit))
+            self.assertGreater(opts['timeout'], limit)
+
     def test_exhausted(self):
         with patch('board.request', return_value=''), self.assertRaises(RuntimeError):
             board.fetch((0,0))
