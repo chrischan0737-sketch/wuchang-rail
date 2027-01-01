@@ -24,6 +24,9 @@ def validate(cells, index):
             or not re.fullmatch('[A-Z0-9]{1,12}', cells[0])
             or not re.fullmatch(r'(?:[01]\d|2[0-3]):[0-5]\d', cells[3])):
         raise ValueError(f'malformed departure row {index}')
+    for i in (4, 5):
+        if cells[i].strip() in ('', '-', '--', '—'):
+            cells[i] = '待确认'
     cells[4] = cells[4].replace('检检票口', '检票口')
 
 
@@ -45,7 +48,7 @@ def parse_api(page, now):
             raise ValueError(f'departure outside rolling window: {departure}')
         cells[3] = departure.strftime('%H:%M')
         if cells[4] is None:
-            cells[4] = '--'
+            cells[4] = '待确认'
         if cells[5] is None or cells[5] == '':
             cells[5] = '待确认'
         validate(cells, index)
@@ -89,7 +92,46 @@ def request(attempt):
     ], timeout=limit + 5).decode('utf-8')
 
 
-def fetch(delays=(0, 1, 3, 1)):
+REFERENCE = 'https://www.liecheba.com/hubei/wuchang.html'
+
+
+def reference():
+    page = subprocess.check_output([
+        'curl', '-fsS', '--connect-timeout', '6', '--max-time', '15',
+        '--max-filesize', '2000000', REFERENCE
+    ], timeout=20).decode('utf-8')
+    return parse_reference(page, time.time())
+
+
+def parse_reference(page, now):
+    local = dt.datetime.fromtimestamp(now, TZ)
+    stamp = re.search(r'武昌站列车更新时间：([0-9-]{10} [0-9:]{8})', page)
+    if not stamp or not re.search(r'<title>武昌站\s+武昌列车时刻表[^<]*列车吧</title>', page):
+        raise ValueError('missing Wuchang reference metadata')
+    updated = dt.datetime.strptime(stamp[1], '%Y-%m-%d %H:%M:%S').replace(tzinfo=TZ)
+    if not -300 <= now-updated.timestamp() <= 86400:
+        raise ValueError('outdated Wuchang timetable')
+    departures = {}
+    for row in re.findall(r'<tr\b[^>]*>(.*?)</tr>', page, re.S | re.I):
+        c = [text(cell) for cell in re.findall(r'<td\b[^>]*>(.*?)</td>', row, re.S | re.I)]
+        if len(c) != 9 or c[4] != '武昌' or not c[2] or not c[7] or c[7] == '武昌':
+            continue
+        clock = c[6].split('(')[0].strip()
+        record = [c[0], c[2], c[7], clock, '待确认', '待确认']
+        try:
+            validate(record, len(departures)+1)
+        except ValueError:
+            continue
+        minutes = (int(clock[:2])*60+int(clock[3:])-local.hour*60-local.minute) % 1440
+        if minutes < 480:
+            departures.setdefault((minutes,c[2],c[7]),record)
+    rows = [departures[key] for key in sorted(departures)]
+    if not 1 <= len(rows) <= 1200:
+        raise ValueError('invalid reference departures')
+    return dict(source='liecheba', rows=rows, date=local.date().isoformat(), at=int(now*1000))
+
+
+def fetch(delays=(0, 1)):
     for attempt, delay in enumerate(delays, 1):
         if delay:
             time.sleep(delay)
@@ -102,7 +144,10 @@ def fetch(delays=(0, 1, 3, 1)):
             continue
         print(f"WCN {source} attempt {attempt}: date={data['date']} rows={len(data['rows'])}", file=sys.stderr)
         return data
-    raise RuntimeError('No valid WCN response; last published snapshot retained')
+    try:
+        return reference()
+    except (ValueError, subprocess.SubprocessError, OSError) as exc:
+        raise RuntimeError('No valid WCN response; last published snapshot retained') from exc
 
 
 if __name__ == '__main__':

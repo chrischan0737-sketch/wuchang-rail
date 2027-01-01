@@ -45,7 +45,22 @@ class BoardTest(unittest.TestCase):
             self.assertGreater(opts['timeout'], limit)
             self.assertEqual(command[-1], board.API if attempt == 1 else board.URL)
 
-    def test_exhausted(self):
+    @patch('board.time.time', return_value=NOW)
+    def test_reference(self, clock):
+        header = '<title>武昌站 武昌列车时刻表 列车吧</title>武昌站列车更新时间：2026-12-12 23:00:00'
+        row = '<tr>' + ''.join('<td>'+x+'</td>' for x in
+            ['Z12','直达','武汉','00:01','武昌','00:20','00:23 (当日)','长沙','03:00']) + '</tr>'
+        page = header + row + row.replace('Z12','Z13') + row.replace('长沙','武昌')
+        with patch('board.request',side_effect=OSError()),patch('board.subprocess.check_output',return_value=page.encode()):
+            data = board.fetch((0,0))
+        self.assertEqual(data['source'],'liecheba')
+        self.assertEqual(data['rows'],[['Z12','武汉','长沙','00:23','待确认','待确认']])
+        for bad in [page.replace('武昌','五常'),page.replace('12-12','12-10'),page.replace('00:23','27:01')]:
+            with self.assertRaises(ValueError):
+                board.parse_reference(bad,NOW)
+
+    @patch('board.reference',side_effect=OSError())
+    def test_exhausted(self, reference):
         with patch('board.request', return_value=''), self.assertRaises(RuntimeError):
             board.fetch((0,0))
 
